@@ -42,6 +42,7 @@ const createSchema = z.object({
   purchasePrice: z.number().positive(),
   sellingPrice: z.number().positive(),
   gstPercent: z.number().min(0).max(28).default(12),
+  maxDiscountPercent: z.number().min(0).max(100).default(0),
   supplierId: z.string().uuid().optional(),
   rackNumber: z.string().optional(),
   shelfNumber: z.string().optional(),

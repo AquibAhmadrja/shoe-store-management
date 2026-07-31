@@ -8,6 +8,9 @@ import invoiceRoutes from "./routes/invoice.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
 import reportsRoutes from "./routes/reports.routes";
 import catalogRoutes from "./routes/catalog.routes";
+import userRoutes from "./routes/user.routes";
+import purchaseRoutes from "./routes/purchase.routes";
+import notificationRoutes from "./routes/notification.routes";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 
 export function createApp() {
@@ -44,6 +47,9 @@ export function createApp() {
   app.use("/api/dashboard", dashboardRoutes);
   app.use("/api/reports", reportsRoutes);
   app.use("/api/catalog", catalogRoutes);
+  app.use("/api/users", userRoutes);
+  app.use("/api/purchases", purchaseRoutes);
+  app.use("/api/notifications", notificationRoutes);
 
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
 

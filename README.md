@@ -243,7 +243,3 @@ Being upfront about the current gaps:
 
 ---
 
-## License
-
-Add whichever license you intend to publish this under (MIT is a common
-default for a project like this) — none is specified yet.

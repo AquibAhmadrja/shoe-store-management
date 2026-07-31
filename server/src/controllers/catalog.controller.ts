@@ -21,6 +21,15 @@ export async function createBrandHandler(req: Request, res: Response, next: Next
   }
 }
 
+export async function deleteBrandHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    await catalogService.deleteBrand(req.params.id);
+    res.json({ success: true });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function listCategoriesHandler(req: Request, res: Response, next: NextFunction) {
   try {
     res.json(await catalogService.listCategories());
@@ -33,6 +42,15 @@ export async function createCategoryHandler(req: Request, res: Response, next: N
   try {
     const { name } = nameSchema.parse(req.body);
     res.status(201).json(await catalogService.createCategory(name));
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteCategoryHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    await catalogService.deleteCategory(req.params.id);
+    res.json({ success: true });
   } catch (err) {
     next(err);
   }
@@ -59,6 +77,15 @@ export async function createSupplierHandler(req: Request, res: Response, next: N
   try {
     const data = supplierSchema.parse(req.body);
     res.status(201).json(await catalogService.createSupplier(data));
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteSupplierHandler(req: Request, res: Response, next: NextFunction) {
+  try {
+    await catalogService.deleteSupplier(req.params.id);
+    res.json({ success: true });
   } catch (err) {
     next(err);
   }

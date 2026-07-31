@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/apiClient";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm bg-white p-8 rounded-xl shadow-sm border border-slate-200 space-y-4"
       >
-        <h1 className="text-xl font-semibold text-slate-900">Lucky Shoe Store POS</h1>
+        <h1 className="text-xl font-semibold text-slate-900">Shoe Store POS</h1>
         <p className="text-sm text-slate-500">Sign in to continue</p>
 
         {error && (
@@ -56,13 +57,9 @@ export default function LoginPage() {
 
         <div>
           <label className="text-sm font-medium text-slate-700">Password</label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-          />
+          <div className="mt-1">
+            <PasswordInput value={password} onChange={setPassword} required />
+          </div>
         </div>
 
         <button
